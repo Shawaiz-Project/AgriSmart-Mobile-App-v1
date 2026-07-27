@@ -1,0 +1,12 @@
+{
+  "app.name": "AgriSmart",
+  "tagline": "Smart farming for a better tomorrow",
+  "auth.welcome": "Welcome back",
+  "auth.login": "Login",
+  "auth.signup": "Create account",
+  "nav.home": "Home",
+  "nav.farms": "Farms",
+  "nav.scan": "Scan",
+  "nav.market": "Market",
+  "nav.more": "More"
+}

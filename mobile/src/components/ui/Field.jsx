@@ -1,0 +1,4 @@
+import React from 'react';
+import { View, Text, TextInput } from 'react-native';
+import { useTheme } from '@/theme/ThemeProvider';
+export function Field({ label, value, onChangeText, placeholder, secureTextEntry = false, keyboardType = 'default', autoCapitalize = 'none' }) { const { colors, spacing, radius, typography } = useTheme(); return <View style={{ gap: 6 }}><Text style={[typography.label, { color: colors.text.primary }]}>{label}</Text><TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} secureTextEntry={secureTextEntry} keyboardType={keyboardType} autoCapitalize={autoCapitalize} style={{ minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface.card, color: colors.text.primary, paddingHorizontal: spacing.base }} placeholderTextColor={colors.text.secondary}/></View>; }

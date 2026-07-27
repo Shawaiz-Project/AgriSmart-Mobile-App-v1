@@ -1,0 +1,7 @@
+import React from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import { useQuery } from '@tanstack/react-query';
+import { AdminApi } from '@/api/endpoints';
+import { StateView } from '@/components/ui/StateView';
+import { MiniBarChart, PageHeader, Section } from '@/components/admin/AdminUI';
+export default function Analytics() { const q=useQuery({queryKey:['admin-analytics'],queryFn:()=>AdminApi.dashboard({from:new Date(Date.now()-29*86400000).toISOString().slice(0,10),to:new Date().toISOString().slice(0,10)})});const data=q.data?.data;return <ScrollView contentContainerStyle={{padding:22,gap:14}}><PageHeader title="Analytics" subtitle="Database-derived registrations, orders and delivered revenue trends."/><StateView loading={q.isLoading} error={q.error} onRetry={q.refetch}/>{data?<View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}><Section title="Registrations" style={{flexGrow:1,flexBasis:300}}><MiniBarChart data={data.charts.users}/></Section><Section title="Orders" style={{flexGrow:1,flexBasis:300}}><MiniBarChart data={data.charts.orders} color="#E38B15"/></Section><Section title="Delivered revenue" style={{flexGrow:1,flexBasis:300}}><MiniBarChart data={data.charts.revenue} color="#4C67D7"/></Section><Section title="Range"><Text>From {new Date(data.range.from).toLocaleDateString()} to {new Date(data.range.to).toLocaleDateString()}</Text></Section></View>:null}</ScrollView>; }

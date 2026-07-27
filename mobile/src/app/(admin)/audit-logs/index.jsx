@@ -1,0 +1,5 @@
+import React from 'react';
+import { AdminApi } from '@/api/endpoints';
+import { AdminResourceScreen } from '@/components/admin/AdminResourceScreen';
+import { StatusPill } from '@/components/admin/AdminUI';
+export default function AuditLogs() { return <AdminResourceScreen title="Audit logs" subtitle="Every important action, actor, target, reason and result is searchable." queryKey="admin-audit" queryFn={AdminApi.auditLogs} filterDefinitions={[{key:'action',label:'Action',placeholder:'subscription_payment.approve'},{key:'entity_type',label:'Target',placeholder:'order, listing, user'},{key:'from',label:'From',placeholder:'YYYY-MM-DD'},{key:'to',label:'To',placeholder:'YYYY-MM-DD'}]} columns={[{ key: 'created_at', label: 'Time',render:(row)=>new Date(row.created_at).toLocaleString() }, { key: 'actor_name', label: 'Admin' }, { key: 'action', label: 'Action' }, { key: 'entity_type', label: 'Target' }, { key: 'reason', label: 'Reason' }, { key: 'success', label: 'Success',render:(row)=><StatusPill value={row.success?'success':'failed'}/> }]} />; }

@@ -1,0 +1,4 @@
+import React from 'react';
+import { Pressable, Text, ActivityIndicator } from 'react-native';
+import { useTheme } from '@/theme/ThemeProvider';
+export function Button({ label, onPress, variant = 'primary', disabled = false, loading = false }) { const { colors, spacing, radius, typography } = useTheme(); const bg = variant === 'primary' ? colors.brand.primary : variant === 'secondary' ? colors.brand.primaryLight : 'transparent'; const fg = variant === 'primary' ? colors.text.inverse : colors.brand.primary; return <Pressable onPress={disabled || loading ? undefined : onPress} style={{ minHeight: 48, borderRadius: radius.lg, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.base, opacity: disabled ? 0.5 : 1, borderWidth: variant === 'ghost' ? 1 : 0, borderColor: colors.border }}><>{loading ? <ActivityIndicator color={fg}/> : <Text style={[typography.label, { color: fg }]}>{label}</Text>}</></Pressable>; }
