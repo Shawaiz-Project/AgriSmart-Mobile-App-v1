@@ -1,6 +1,5 @@
 # AgriSmart design QA
 
-Reference: `C:\Users\Personal.SHAWAIZ\Downloads\ChatGPT Image Jul 26, 2026, 07_07_37 PM.png`
 
 Implemented visual target:
 
